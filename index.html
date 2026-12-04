@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Sai Praneeth Medisetti | Business &amp; Data Analyst">
 <meta name="twitter:description" content="Portfolio of Sai Praneeth Medisetti, Business Analyst specializing in operational analysis, KPI reporting, and Power BI and Advanced Excel dashboards.">
-<meta name="theme-color" content="#1B1F33">
+<meta name="theme-color" content="#F3F4F8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B1F33'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='bold' fill='%23F2B33D' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -26,13 +26,11 @@
 </script>
 <style>
 /* Hallmark · theme: custom · idea: "an analyst's page that checks its own numbers: figures tie out, the $2,000+ variance is caught live, red-pen audit marks on the real facts" · vibe: "night ledger, marigold figures, red-pen audit marks" · redesign: full · job: hire
- * paper: deep ink indigo (dark default) with a cool light mode · accent: marigold for figures and the one action, a red pen for audit marks · faces: Clash Display and General Sans (Indian Type Foundry, Fontshare), Kalam for the handwritten marks
- * hero: the name set huge beside a live reconciliation that finds the duplicate import · nav: fixed bar with a scroll line, five links, the mode toggle and the resume · footer: a closing statement over the wordmark · imagery: none, figures and type carry the page
- * axes: dark/display-heavy/chromatic-marigold · posture: full palette: gold for the action and the closing field, coral for the red pen and the Vodafone story, mint for the apps and growth, sky for the figures that measure · contrast: pass · fold: pass · modes: dark+light · v2.0.0 */
+ * paper: cool near-white by default, deep ink indigo in dark mode · accent: marigold for figures and the one action, a red pen for audit marks · faces: Clash Display and General Sans (Indian Type Foundry, Fontshare), Kalam for the handwritten marks
+ * hero: one figure set huge as the picture, $2,000+ circled in red pen, the arrow flips through four more real figures · nav: fixed bar with a scroll line, five links, the mode toggle and the resume · footer: a closing statement over the wordmark · imagery: none, figures and type carry the page
+ * axes: light/display-heavy/chromatic-marigold · posture: full palette: gold for the action and the closing field, coral for the red pen and the Vodafone story, mint for the apps and growth, sky for the figures that measure · contrast: pass · fold: pass · modes: dark+light · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, the user asked for more motion; every moving thing shows a real fact (counts, the duplicate check, the timeline), and all of it rests under reduced motion */
-/* Hallmark · waive 29 · three soft colour fields behind the hero, fixed after a 1.6s settle, each one a role colour used on the page · Sai asked for more life and colour on his portfolio, and the fields carry the gold, mint and coral of the figures below */
 /* Hallmark · dismissed 23 · the accent fills are a 16px timeline node and a 3px bar on a hovered card, both far under 5% of a screen */
-/* Hallmark · dismissed F6 · the figures head is a sentence with no numerals */
 /* Hallmark · dropped avClip · the drawn avatar is an illustration (80) */
 /* Hallmark · dropped waveHand · the waving hand was part of the drawn avatar (80) */
 /* Hallmark · dropped avSky · the sky gradient behind the drawn avatar (80) */
@@ -55,12 +53,12 @@
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 2rem;
   --text-title: clamp(1.375rem, 0.8vw + 1rem, 1.875rem); --text-section: clamp(2.5rem, 4vw + 1rem, 4.75rem); --text-display: clamp(3.25rem, 7vw, 7.5rem); --text-figure: clamp(2.5rem, 3.6vw + 0.5rem, 4rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 700ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-micro: 160ms; --dur-short: 200ms; --dur-long: 600ms;
   --container: 1360px; --gutter: 56px; --gap: 32px; --nav-height: 72px; --radius: 6px; --radius-lg: 14px;
   --z-raised: 10; --z-nav: 300; --z-skip: 500;
 }
-:root[data-theme="light"] {
+:root:not([data-theme="dark"]) {
   color-scheme: light;
   --color-paper: oklch(96.5% 0.006 268); --color-paper-2: oklch(93% 0.010 268); --color-paper-3: oklch(90% 0.012 268);
   --color-ink: oklch(22% 0.035 268); --color-ink-2: oklch(30% 0.030 268); --color-muted: oklch(45% 0.030 268);
@@ -95,21 +93,17 @@ button, input, textarea { font: inherit; }
 .skip:focus-visible { top: var(--space-md); }
 
 /* Motion: everything is visible by default; the hidden start state exists only when scripts run */
-.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* Controls, all eight states */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 50px; padding: 0 var(--space-lg); border: 1px solid var(--color-rule-2); border-radius: var(--radius); background: transparent; color: var(--color-ink); font: 500 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.btn:hover { border-color: var(--color-accent); color: var(--color-accent-text); }
-.btn:active { transform: translateY(1px) scale(0.99); }
+.btn:active { transform: scale(0.97); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
-.btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); color: var(--color-accent-ink); }
 .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--dur-short) var(--ease-out); }
-.btn:hover svg { transform: translateY(2px); }
 .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: var(--radius); background: transparent; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.icon-btn:hover { border-color: var(--color-rule-2); }
 .icon-btn:active { transform: translateY(1px); }
 .icon-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .icon-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -125,14 +119,14 @@ button, input, textarea { font: inherit; }
 .nav-links { display: flex; align-items: center; gap: var(--space-lg); }
 .nav-link { position: relative; padding-block: var(--space-xs); font: 500 var(--text-sm)/1 var(--font-body); color: var(--color-muted); text-decoration: none; }
 .nav-link::after { content: ""; position: absolute; inset: auto 0 0 0; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
-.nav-link:hover, .nav-link.active { color: var(--color-ink); }
-.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+.nav-link.active { color: var(--color-ink); }
+.nav-link.active::after { transform: scaleX(1); }
 .nav-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .nav-tools { display: flex; align-items: center; gap: var(--space-xs); }
 .nav-tools .btn { min-height: 44px; }
 .icon-moon { display: none; }
-:root[data-theme="light"] .icon-sun { display: none; }
-:root[data-theme="light"] .icon-moon { display: block; }
+:root:not([data-theme="dark"]) .icon-sun { display: none; }
+:root:not([data-theme="dark"]) .icon-moon { display: block; }
 .hamburger { display: none; }
 .hamburger .icon-x { display: none; }
 body.menu-open .hamburger .icon-menu { display: none; }
@@ -141,28 +135,55 @@ body.menu-open .hamburger .icon-x { display: block; }
 .mm-link { padding-block: var(--space-md); font: 600 var(--text-xl)/1.1 var(--font-display); color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-rule); }
 .mm-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-/* Hero: the name beside the live check */
-.hero { position: relative; isolation: isolate; min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--nav-height) + var(--space-xl)) var(--space-2xl); }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(42% 52% at 88% 88%, color-mix(in oklab, var(--c-mint) 34%, transparent), transparent 70%), radial-gradient(36% 48% at 4% 92%, color-mix(in oklab, var(--c-coral) 28%, transparent), transparent 70%), radial-gradient(40% 46% at 36% 4%, color-mix(in oklab, var(--c-gold) 24%, transparent), transparent 70%), radial-gradient(28% 36% at 96% 6%, color-mix(in oklab, var(--c-sky) 22%, transparent), transparent 70%); }
-.js .hero::before { opacity: 0; transform: scale(1.06); animation: fieldIn 1600ms var(--ease-out) 150ms forwards; }
-@keyframes fieldIn { to { opacity: 1; transform: none; } }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
-.hero h1 { font-size: var(--text-display); line-height: 0.92; letter-spacing: -0.01em; word-spacing: 0.04em; max-width: 12ch; }
-.hero h1 .w { display: inline-block; overflow: clip; overflow-clip-margin: 0.12em; vertical-align: top; padding-bottom: 0.04em; }
-.hero h1 .w > span { display: inline-block; }
-.js .hero h1 .w > span { transform: translateY(108%); animation: rise 900ms var(--ease-out) forwards; animation-delay: calc(var(--i, 0) * 120ms + 120ms); }
+/* Hero: one number set as the picture; the arrow flips through the figures from the work */
+.hero { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-xl); min-height: 100svh; padding-block: calc(var(--nav-height) + var(--space-xl)) var(--space-2xl); }
+.hero__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-md); }
+.hero h1 { max-width: none; font-size: var(--text-xl); line-height: 1.2; }
+.hero__who p { font-size: var(--text-lg); color: var(--color-muted); }
+.hero__stage { position: relative; align-self: center; margin: 0; }
+.hero__num { display: block; overflow: clip; overflow-clip-margin: 0.12em; }
+.num { display: inline-block; font: 600 clamp(4.5rem, 19vw, 18rem)/0.86 var(--font-display); letter-spacing: -0.02em; color: var(--c, var(--color-ink)); font-variant-numeric: tabular-nums lining-nums; transition: opacity 200ms var(--ease-out), filter 200ms var(--ease-out), transform 200ms var(--ease-out); }
+.num[data-long] { font-size: clamp(3.75rem, 14.5vw, 13.5rem); font-variant-numeric: tabular-nums lining-nums; }
+.js .num.enter { transform: translateY(105%); animation: rise 800ms var(--ease-out) 120ms forwards; }
 @keyframes rise { to { transform: none; } }
-.hero__role { position: relative; display: inline-block; margin-top: var(--space-lg); font: 400 var(--text-xl)/1.3 var(--font-hand); color: var(--color-pen); }
-.hero__role svg { position: absolute; left: -2%; right: -2%; bottom: -10px; width: 104%; height: 14px; overflow: visible; }
-.hero__lead { margin-top: var(--space-lg); font-size: var(--text-xl); line-height: 1.4; color: var(--color-ink-2); max-width: 30ch; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
-.hero__status { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
-.js .hero .reveal { transition-delay: calc(var(--i, 0) * 90ms + 450ms); }
+.js .num.out { opacity: 0; filter: blur(6px); transform: translateY(10px); }
+.hero__fig { position: relative; display: inline-block; }
+.hero__ring { position: absolute; left: -5%; top: -18%; width: 110%; height: 136%; overflow: visible; pointer-events: none; }
+.hero__ring path { stroke-width: 0.65; }
+.js .hero__ring.draw path { animation: draw 900ms var(--ease-in-out) 900ms forwards; }
+.js .hero__ring.redraw path { animation: draw 700ms var(--ease-in-out) 120ms forwards; }
+.hero__found { position: absolute; right: 2%; top: 2%; font: 400 clamp(1.5rem, 2.4vw, 2.25rem)/1 var(--font-hand); color: var(--color-pen); transform: rotate(-6deg); }
+.js .hero__found { opacity: 0; animation: fadeIn 400ms var(--ease-out) 1500ms forwards; }
+.js .hero__found.again { animation-delay: 500ms; }
+@keyframes fadeIn { to { opacity: 1; } }
+.hero__foot { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: end; }
+.hero__say { font-size: var(--text-xl); line-height: 1.45; color: var(--color-ink); max-width: 34ch; transition: opacity 200ms var(--ease-out); }
+.js .hero__say.out { opacity: 0; }
+.hero__say small { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.hero__right { display: grid; justify-items: end; gap: var(--space-md); }
+.hero__flip { display: flex; align-items: center; gap: var(--space-sm); }
+.hero__dots { display: flex; }
+.hero__dot { position: relative; width: 36px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero__dot::before { content: ""; position: absolute; inset: 19px 3px auto; height: 6px; border-radius: 3px; background: var(--color-rule); transition: background-color 200ms ease, transform 160ms var(--ease-out); }
+.hero__dot[aria-current="true"]::before { background: var(--c, var(--color-ink)); }
+.hero__dot:active::before { transform: scaleX(0.88); }
+.hero__dot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -4px; }
+.hero__dot:disabled { opacity: 0.55; cursor: not-allowed; }
+.hero__next { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 1px solid var(--color-ink); border-radius: 50%; background: transparent; color: var(--color-ink); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease; }
+.hero__next svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero__next:active { transform: scale(0.94); }
+.hero__next:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.hero__next:disabled { opacity: 0.55; cursor: not-allowed; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); }
+.hero__status { font-size: var(--text-sm); color: var(--color-muted); text-align: right; }
+.js .hero__who { animation: heroIn 600ms var(--ease-out) 40ms both; }
+.js .hero__foot { animation: heroIn 600ms var(--ease-out) 420ms both; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(10px); } }
 
 /* Pen strokes draw themselves */
 .pen path, .pen ellipse, .pen polyline { fill: none; stroke: var(--color-pen); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .js .pen :is(path, ellipse, polyline) { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.js .hero__role.in .pen :is(path, ellipse, polyline), .js .figures li.in .pen :is(path, ellipse, polyline), .js .recon.s3 .ring :is(path, ellipse), .js .recon.s4 .recon__tie :is(polyline) { animation: draw 900ms var(--ease-in-out) var(--d, 0ms) forwards; }
+.js .recon.s3 .ring :is(path, ellipse), .js .recon.s4 .recon__tie :is(polyline) { animation: draw 900ms var(--ease-in-out) var(--d, 0ms) forwards; }
 .js .recon.done:not(.s1) .pen :is(path, ellipse, polyline) { stroke-dashoffset: 0; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
@@ -172,7 +193,6 @@ body.menu-open .hamburger .icon-x { display: block; }
 .recon__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-md); }
 .recon__title { font: 600 var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); }
 .recon__replay { padding: var(--space-2xs) 0; border: 0; background: none; color: var(--color-muted); font: 500 var(--text-sm)/1.2 var(--font-body); text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; cursor: pointer; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
-.recon__replay:hover { color: var(--color-ink); }
 .recon__replay:active { transform: translateY(1px); }
 .recon__replay:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .recon__replay:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -205,22 +225,14 @@ body.menu-open .hamburger .icon-x { display: block; }
 @keyframes scan { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(var(--scan-to, 200px)); } }
 .recon__body { position: relative; }
 
-/* Figures that count up */
-.figures { padding-block: var(--space-3xl); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
-.figures__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: end; margin-bottom: var(--space-2xl); }
-.figures__head h2 { font-size: var(--text-2xl); max-width: none; }
-.figures__head p { color: var(--color-muted); justify-self: end; max-width: 40ch; text-align: right; }
-.figures__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.figures__grid li { position: relative; padding: var(--space-lg) var(--space-lg) var(--space-xl); border-left: 1px solid var(--color-rule); border-top: 1px solid var(--color-rule); }
-.figures__grid li::before { content: ""; display: block; width: 48px; height: 4px; margin-bottom: var(--space-md); border-radius: 2px; background: var(--c, var(--c-gold)); transform-origin: left; transition: transform 700ms var(--ease-out) 200ms; }
-.js .figures__grid li:not(.in)::before { transform: scaleX(0); }
-.figures__grid li:nth-child(3n+1) { border-left: 0; padding-left: 0; }
-.figures__grid li:nth-child(-n+3) { border-top: 0; }
-.figures__grid .fig { display: inline-block; position: relative; font-size: var(--text-figure); font-variant-numeric: tabular-nums lining-nums; color: var(--c, var(--c-gold)); }
-.figures__grid p { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 28ch; }
-.figures__grid small { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
-.figures .ring { position: absolute; left: -14%; top: -22%; width: 128%; height: 144%; overflow: visible; }
-.figures__note { position: absolute; top: var(--space-md); right: var(--space-lg); transform: rotate(-5deg); font-size: var(--text-md); }
+/* How I caught it: the steps beside the live check */
+.caught { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+.caught h2 { max-width: 12ch; }
+.caught__steps { counter-reset: step; display: grid; gap: var(--space-lg); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.caught__steps li { counter-increment: step; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--space-md); align-items: baseline; font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink-2); }
+.caught__steps li::before { content: counter(step); font: 600 var(--text-2xl)/1 var(--font-display); color: var(--c, var(--c-coral)); }
+.caught__steps li:nth-child(2) { --c: var(--c-gold); }
+.caught__steps li:nth-child(3) { --c: var(--c-mint); }
 
 /* Section rhythm */
 .section { padding-block: var(--space-4xl) 0; }
@@ -239,7 +251,7 @@ body.menu-open .hamburger .icon-x { display: block; }
 .role { position: relative; padding-bottom: var(--space-3xl); }
 .role:last-child { padding-bottom: var(--space-md); }
 .role__node { position: absolute; left: calc(-1 * var(--space-xl) - 7px); top: var(--space-xs); width: 16px; height: 16px; border: 2px solid var(--c, var(--color-accent)); border-radius: 50%; background: var(--color-paper); transition: background-color 400ms var(--ease-out); }
-.role.in .role__node, html:not(.js) .role__node { background: var(--c, var(--color-accent)); }
+.role__node { background: var(--c, var(--color-accent)); }
 .role__when { display: block; font: 500 var(--text-sm)/1.2 var(--font-body); color: var(--c, var(--color-accent-text)); font-variant-numeric: tabular-nums; }
 .role h3 { margin-top: var(--space-sm); font-size: clamp(1.625rem, 1.4vw + 1rem, 2.375rem); }
 .role__org { margin-top: var(--space-xs); color: var(--color-muted); }
@@ -262,7 +274,6 @@ body.menu-open .hamburger .icon-x { display: block; }
 .marquee-wrap:hover .marquee__track, .marquee-wrap:focus-within .marquee__track, .marquee-wrap.paused .marquee__track { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-50%); } }
 .marquee-toggle { display: inline-flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-md); min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-rule-2); border-radius: var(--radius); background: transparent; color: var(--color-muted); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.marquee-toggle:hover { color: var(--color-ink); border-color: var(--color-accent); }
 .marquee-toggle:active { transform: translateY(1px); }
 .marquee-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .marquee-toggle:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -299,7 +310,6 @@ body.menu-open .hamburger .icon-x { display: block; }
 /* Work: a switcher over the projects */
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-xl); }
 .filter { white-space: nowrap; min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-rule-2); border-radius: 999px; background: transparent; color: var(--color-muted); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.filter:hover { color: var(--color-ink); border-color: var(--color-accent); }
 .filter[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
 .filter[data-show="analytics"][aria-pressed="true"] { background: var(--c-gold); border-color: var(--c-gold); color: var(--color-paper); }
 .filter[data-show="apps"][aria-pressed="true"] { background: var(--c-mint); border-color: var(--c-mint); color: var(--color-paper); }
@@ -310,9 +320,9 @@ body.menu-open .hamburger .icon-x { display: block; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 .card { --c: var(--c-gold); position: relative; display: flex; flex-direction: column; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-lg); background: var(--color-paper-2); overflow: hidden; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .card[data-kind="apps"] { --c: var(--c-mint); } .card--wide { --c: var(--c-sky); }
-.card:hover, .card:focus-within { background: color-mix(in oklab, var(--c) 7%, var(--color-paper-2)); border-color: color-mix(in oklab, var(--c) 45%, var(--color-rule)); }
-.card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out); }
-.card:hover::before, .card:focus-within::before { transform: scaleX(1); }
+.card:focus-within { background: color-mix(in oklab, var(--c) 7%, var(--color-paper-2)); border-color: color-mix(in oklab, var(--c) 45%, var(--color-rule)); }
+.card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 220ms var(--ease-out); }
+.card:focus-within::before { transform: scaleX(1); }
 .card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
 .card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-lg); }
 .card h3 { font-size: var(--text-title); }
@@ -330,7 +340,7 @@ body.menu-open .hamburger .icon-x { display: block; }
 .card--wide .card__fig { text-align: left; margin-top: var(--space-xl); }
 .card--wide .card__fig .fig { font-size: clamp(3.5rem, 6vw, 6.5rem); }
 .cards[data-filter="analytics"] .card:not([data-kind="analytics"]), .cards[data-filter="apps"] .card:not([data-kind="apps"]) { display: none; }
-.cards.swap .card { animation: pop 500ms var(--ease-out) both; animation-delay: calc(var(--n, 0) * 50ms); }
+.cards.swap .card { animation: pop 260ms var(--ease-out) both; animation-delay: calc(min(var(--n, 0), 6) * 40ms); }
 @keyframes pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* Contact */
@@ -345,8 +355,7 @@ body.menu-open .hamburger .icon-x { display: block; }
 .reach .v { font-size: var(--text-lg); color: var(--color-ink); overflow-wrap: anywhere; transition: color var(--dur-short) var(--ease-out); }
 .reach li:nth-child(1) { --c: var(--c-gold); } .reach li:nth-child(2) { --c: var(--c-coral); } .reach li:nth-child(3) { --c: var(--c-sky); } .reach li:nth-child(4) { --c: var(--c-mint); }
 .reach svg { width: 20px; height: 20px; fill: none; stroke: var(--c, var(--color-accent)); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: translateX(-6px); opacity: 0.35; transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
-.reach a:hover .v { color: var(--c, var(--color-accent-text)); }
-.reach a:hover svg, .reach a:focus-visible svg { transform: none; opacity: 1; }
+.reach a:focus-visible svg { transform: none; opacity: 1; }
 .avail { margin-top: var(--space-lg); color: var(--color-ink-2); }
 .contact-form { display: grid; gap: var(--space-lg); padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-lg); background: var(--color-paper-2); }
 .form-field { display: grid; gap: var(--space-xs); }
@@ -366,7 +375,6 @@ body.menu-open .hamburger .icon-x { display: block; }
 .site-footer h2, .site-footer a, .site-footer .foot__mark, .site-footer .foot__links { color: var(--c-field-ink); }
 .site-footer a { text-decoration-color: var(--c-field-ink); }
 .site-footer .btn { border-color: var(--c-field-ink); color: var(--c-field-ink); }
-.site-footer .btn:hover { background: var(--c-field-ink); border-color: var(--c-field-ink); color: var(--c-field); }
 .site-footer .btn:focus-visible, .site-footer a:focus-visible { outline-color: var(--c-field-ink); }
 .site-footer .hand { color: var(--c-field-ink); }
 .foot__close h2 { font-size: clamp(2.5rem, 5vw + 0.5rem, 5.5rem); max-width: 16ch; }
@@ -376,20 +384,36 @@ body.menu-open .hamburger .icon-x { display: block; }
 .foot__links { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-lg); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-muted); }
 .foot__links .hand { font-size: var(--text-lg); }
 
+/* Hover only where a real pointer hovers; touch screens fire false hovers on tap (Emil) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--color-accent); color: var(--color-accent-text); }
+  .btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); color: var(--color-accent-ink); }
+  .btn:hover svg { transform: translateY(2px); }
+  .icon-btn:hover { border-color: var(--color-rule-2); }
+  .nav-link:hover { color: var(--color-ink); }
+  .nav-link:hover::after { transform: scaleX(1); }
+  .recon__replay:hover { color: var(--color-ink); }
+  .marquee-toggle:hover { color: var(--color-ink); border-color: var(--color-accent); }
+  .filter:hover { color: var(--color-ink); border-color: var(--color-accent); }
+  .card:hover { background: color-mix(in oklab, var(--c) 7%, var(--color-paper-2)); border-color: color-mix(in oklab, var(--c) 45%, var(--color-rule)); }
+  .card:hover::before { transform: scaleX(1); }
+  .reach a:hover .v { color: var(--c, var(--color-accent-text)); }
+  .reach a:hover svg { transform: none; opacity: 1; }
+  .site-footer .btn:hover { background: var(--c-field-ink); border-color: var(--c-field-ink); color: var(--c-field); }
+}
+
 /* Under 60rem every composition stacks in reading order */
 @media (max-width: 60rem) {
   :root { --gutter: 24px; --nav-height: 64px; }
   .nav-links, .nav-tools .btn { display: none; }
   .hamburger { display: inline-grid; }
-  .hero { min-height: 0; }
-  .hero__grid, .section-head, .xp, .about, .contact, .card--wide, .figures__head { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .section-head .lead, .figures__head p { justify-self: start; text-align: left; }
+  .hero { min-height: 0; grid-template-rows: auto auto auto; gap: var(--space-2xl); }
+  .hero__foot, .caught, .section-head, .xp, .about, .contact, .card--wide { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .hero__right { justify-items: start; }
+  .hero__actions { justify-content: flex-start; }
+  .hero__status { text-align: left; }
+  .section-head .lead { justify-self: start; text-align: left; }
   .xp__head { position: static; }
-  .figures__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .figures__grid li, .figures__grid li:nth-child(3n+1) { padding: var(--space-lg) var(--space-md) var(--space-lg) var(--space-lg); border-left: 1px solid var(--color-rule); border-top: 1px solid var(--color-rule); }
-  .figures__grid li:nth-child(2n+1) { border-left: 0; padding-left: 0; }
-  .figures__grid li:nth-child(-n+2) { border-top: 0; }
-  .figures__grid li:nth-child(3) { border-top: 1px solid var(--color-rule); }
   .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
   .cards { grid-template-columns: minmax(0, 1fr); }
   .section { padding-block: var(--space-3xl) 0; }
@@ -399,11 +423,9 @@ body.menu-open .hamburger .icon-x { display: block; }
   :root { --gutter: 16px; }
   .recon { padding: var(--space-md); }
   .recon thead th:nth-child(2), .recon tbody td:nth-child(2) { display: none; }
-  .figures__grid { grid-template-columns: minmax(0, 1fr); }
-  .figures__grid li, .figures__grid li:nth-child(3n+1), .figures__grid li:nth-child(2n+1) { padding: var(--space-lg) 0; border-left: 0; border-top: 1px solid var(--color-rule); }
-  .figures__grid li:first-child { border-top: 0; }
   .kit { grid-template-columns: minmax(0, 1fr); }
   .card { padding: var(--space-lg); }
+  .hero__found { top: -2rem; right: 0; }
   .card__top { flex-direction: column; }
   .card__fig { text-align: left; }
   .reach a { grid-template-columns: minmax(0, 1fr) auto; }
@@ -414,14 +436,14 @@ body.menu-open .hamburger .icon-x { display: block; }
 /* Reduced motion: every moving piece shows its end state at once */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal, .js .hero h1 .w > span, .js .recon:not(.done) tbody tr { opacity: 1; transform: none; animation: none; transition: none; }
+  .js .reveal, .js .num.enter, .js .hero__who, .js .hero__foot, .js .hero__found, .js .recon:not(.done) tbody tr { opacity: 1; transform: none; animation: none; transition: none; }
   .js .pen :is(path, ellipse, polyline) { stroke-dashoffset: 0; animation: none; }
   .js .recon .strike { transform: scaleX(1); transition: none; }
   .js .recon .recon__tie, .js .recon .recon__note { opacity: 1; }
   .recon.s2 .recon__scan { animation: none; }
   .js .xp__fill { transform: scaleY(1); }
-  .js .hero::before { opacity: 1; transform: none; animation: none; }
-  .js .figures__grid li:not(.in)::before { transform: none; }
+  .js .hero__ring path { stroke-dashoffset: 0; animation: none; }
+  .num, .hero__say { transition: none; }
   .js .route .arc-draw { stroke-dashoffset: -1; transition: none; }
   .marquee__track { animation: none; flex-wrap: wrap; width: auto; row-gap: var(--space-xs); }
   .marquee__track [aria-hidden="true"] { display: none; }
@@ -470,20 +492,45 @@ body.menu-open .hamburger .icon-x { display: block; }
 
 <main id="main">
 
-<section id="hero" class="hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
-    <div>
-      <h1 id="hero-title"><span class="w" style="--i:0"><span>Sai</span></span> <span class="w" style="--i:1"><span>Praneeth</span></span> <span class="w" style="--i:2"><span>Medisetti</span></span></h1>
-      <p class="hero__role reveal" style="--i:0">Business and data analyst<svg class="pen" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" style="--d:900ms" d="M2 9 C 60 3, 120 12, 180 6 S 260 4, 298 8"/></svg></p>
-      <p class="hero__lead reveal" style="--i:1">I turn messy data into clear decisions.</p>
-      <div class="hero__actions reveal" style="--i:2">
+<section id="hero" class="hero container" aria-labelledby="hero-title">
+  <div class="hero__who">
+    <h1 id="hero-title">Sai Praneeth Medisetti</h1>
+    <p>Business and data analyst. I turn messy data into clear decisions.</p>
+  </div>
+  <figure class="hero__stage" aria-live="polite">
+    <div class="hero__fig">
+    <p class="hero__num"><span class="num enter" id="heroNum" style="--c: var(--c-coral)">$2,000+</span></p>
+    <svg class="hero__ring pen draw" id="heroRing" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M52 4 C 20 3, 3 14, 4 27 C 6 42, 40 48, 66 45 C 92 42, 99 30, 95 18 C 90 6, 64 2, 40 6"/></svg>
+    </div>
+    <span class="hero__found" id="heroFound" aria-hidden="true">found it</span>
+  </figure>
+  <div class="hero__foot">
+    <p class="hero__say" id="heroSay">The reconciliation variance I traced to double-counted imports, then stopped with a duplicate-transaction-ID check.<small>Vodafone Idea franchise, Bhimavaram, India</small></p>
+    <div class="hero__right">
+      <div class="hero__flip">
+        <div class="hero__dots" role="group" aria-label="Figures from my work"><button type="button" class="hero__dot" style="--c: var(--c-coral)" aria-label="Figure 1: $2,000+" aria-current="true"></button><button type="button" class="hero__dot" style="--c: var(--c-sky)" aria-label="Figure 2: 7,043"></button><button type="button" class="hero__dot" style="--c: var(--c-mint)" aria-label="Figure 3: 15"></button><button type="button" class="hero__dot" style="--c: var(--c-gold)" aria-label="Figure 4: 12 to 15"></button><button type="button" class="hero__dot" style="--c: var(--c-mint)" aria-label="Figure 5: ~17,000"></button></div>
+        <button type="button" class="hero__next" id="heroNext" aria-label="Next figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="hero__actions">
         <a href="Sai_Praneeth_Medisetti_Resume.pdf" class="btn btn--primary" download>Download resume<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
         <a href="#projects" class="btn">View my work</a>
       </div>
-      <p class="hero__status reveal" style="--i:3">Open to full-time roles, available immediately. Colorado, USA, open to remote.</p>
+      <p class="hero__status">Open to full-time roles, available immediately. Colorado, USA, open to remote.</p>
     </div>
+  </div>
+</section>
 
-    <figure class="recon reveal done" id="recon" style="--i:2" aria-labelledby="recon-cap">
+<section id="caught" class="section" aria-labelledby="caught-title">
+  <div class="container caught reveal">
+    <div>
+      <h2 id="caught-title">How I caught the $2,000+</h2>
+      <ol class="caught__steps" data-stagger>
+        <li>A reasonableness check on the commission-to-sales ratio flagged a drift.</li>
+        <li>I drilled into the raw transaction records and found overlapping source-file imports double-counting transactions.</li>
+        <li>I corrected the import logic and defined a duplicate-transaction-ID validation rule so the break could not recur.</li>
+      </ol>
+    </div>
+    <figure class="recon done" id="recon" aria-labelledby="recon-cap">
       <div class="recon__head">
         <p class="recon__title">Why the commission ratio drifted</p>
         <button type="button" class="recon__replay" id="reconReplay">Run the check again</button>
@@ -504,42 +551,21 @@ body.menu-open .hamburger .icon-x { display: block; }
       </div>
       <p class="recon__note" aria-hidden="true">TX-1042 came in from both imports, so it was counted twice</p>
       <p class="recon__tie"><svg class="pen" viewBox="0 0 28 22" aria-hidden="true"><polyline pathLength="1" points="3,12 11,19 25,3"/></svg>Ties out</p>
-      <figcaption id="recon-cap">Sample rows showing the check. The real one traced a $2,000+ variance to double-counted imports at a Vodafone Idea franchise, and I added a duplicate-transaction-ID validation check.</figcaption>
+      <figcaption id="recon-cap">Sample rows showing the check. The real one ran on the franchise’s raw transaction records.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="figures" aria-labelledby="figures-title">
-  <div class="container">
-    <div class="figures__head">
-      <h2 id="figures-title" class="reveal">Figures from the work</h2>
-      <p class="reveal" style="--i:1">Every number here comes from the experience and projects below.</p>
-    </div>
-    <ul class="figures__grid" data-stagger>
-      <li class="reveal" style="--i:0; --c: var(--c-gold)">
-        <span class="fig" data-count="2000" data-prefix="$" data-suffix="+">$2,000+<svg class="ring pen" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" style="--d:500ms" d="M52 4 C 20 3, 3 14, 4 27 C 6 42, 40 48, 66 45 C 92 42, 99 30, 95 18 C 90 6, 64 2, 40 6"/></svg></span>
-        <p>Reconciliation variance traced to double-counted imports</p><small>Vodafone Idea franchise</small>
-        <span class="figures__note hand" aria-hidden="true">caught it</span>
-      </li>
-      <li class="reveal" style="--i:1; --c: var(--c-coral)"><span class="fig" data-count="15">15</span><p>Staff trained on the SOPs and process flows I wrote</p><small>Vodafone Idea franchise</small></li>
-      <li class="reveal" style="--i:2; --c: var(--c-mint)"><span class="fig">12 to 15</span><p>Student staff supervised per shift</p><small>Ram’s Horn Dining Center</small></li>
-      <li class="reveal" style="--i:3; --c: var(--c-sky)"><span class="fig" data-count="7043">7,043</span><p>Customer records analyzed for churn drivers</p><small>Telco Customer Churn Analysis</small></li>
-      <li class="reveal" style="--i:4; --c: var(--c-gold)"><span class="fig" data-count="4494">4,494</span><p>Synthetic station-shift records behind a five-KPI dashboard</p><small>Dining Operations Analytics Dashboard</small></li>
-      <li class="reveal" style="--i:5; --c: var(--c-mint)"><span class="fig" data-count="17000" data-prefix="~">~17,000</span><p>Company job boards one command sweeps for my daily job search</p><small>jobsearch-hq</small></li>
-    </ul>
   </div>
 </section>
 
 <section id="experience" class="section" aria-labelledby="xp-title">
   <div class="container xp">
-    <div class="xp__head">
-      <h2 id="xp-title" class="reveal">Where I’ve made an impact</h2>
-      <p class="lead reveal" style="--i:1">Different industries, same playbook: find the signal, fix the process, prove the impact.</p>
+    <div class="xp__head reveal">
+      <h2 id="xp-title" >Where I’ve made an impact</h2>
+      <p class="lead" style="--i:1">Different industries, same playbook: find the signal, fix the process, prove the impact.</p>
     </div>
     <ol class="xp__list" id="xpList">
       <li class="xp__track" aria-hidden="true"></li>
       <li class="xp__fill" aria-hidden="true"></li>
-      <li class="role reveal" style="--c: var(--c-mint)">
+      <li class="role" style="--c: var(--c-mint)">
         <span class="role__node" aria-hidden="true"></span>
         <span class="role__when">Oct 2026 to present</span>
         <h3>Junior Business Analyst Intern</h3>
@@ -551,7 +577,7 @@ body.menu-open .hamburger .icon-x { display: block; }
           <li>Built the company’s organizational chart from HR employee records, revised through six versions after HR review.</li>
         </ul>
       </li>
-      <li class="role reveal" style="--c: var(--c-gold)">
+      <li class="role" style="--c: var(--c-gold)">
         <span class="role__node" aria-hidden="true"></span>
         <span class="role__when">Aug 2025 to May 2026</span>
         <h3>Operations Analyst (Student Supervisor)</h3>
@@ -565,7 +591,7 @@ body.menu-open .hamburger .icon-x { display: block; }
           <li>Trained and coached new hires each semester on safety standards and station workflows.</li>
         </ul>
       </li>
-      <li class="role reveal" style="--c: var(--c-coral)">
+      <li class="role" style="--c: var(--c-coral)">
         <span class="role__node" aria-hidden="true"></span>
         <span class="role__when">Sep 2022 to Apr 2024</span>
         <h3>Co-Owner &amp; Business Operations Analyst</h3>
@@ -584,9 +610,9 @@ body.menu-open .hamburger .icon-x { display: block; }
 </section>
 
 <section id="skills" class="skills" aria-labelledby="skills-title">
-  <div class="container section-head">
-    <h2 id="skills-title" class="reveal">What I work with</h2>
-    <p class="lead reveal" style="--i:1">Four buckets, one goal: getting from raw data to a confident decision.</p>
+  <div class="container section-head reveal">
+    <h2 id="skills-title" >What I work with</h2>
+    <p class="lead" style="--i:1">Four buckets, one goal: getting from raw data to a confident decision.</p>
   </div>
   <div class="marquee-wrap" id="skillStrip">
     <div class="marquee">
@@ -625,20 +651,20 @@ body.menu-open .hamburger .icon-x { display: block; }
     </div>
     <div class="container"><button type="button" class="marquee-toggle" id="stripToggle" aria-pressed="false">Pause the skills strip</button></div>
   </div>
-  <div class="container kit">
-    <div class="reveal" style="--i:0; --c: var(--c-gold)">
+  <div class="container kit reveal">
+    <div style="--i:0; --c: var(--c-gold)">
       <h3>BI &amp; Visualization</h3>
       <ul><li>Power BI</li><li>Excel (Advanced)</li><li>Power Query</li><li>PivotTables</li><li>Power Pivot</li><li>Tableau</li><li>KPI reporting</li><li>Report automation</li></ul>
     </div>
-    <div class="reveal" style="--i:1; --c: var(--c-sky)">
+    <div style="--i:1; --c: var(--c-sky)">
       <h3>Analytics &amp; Programming</h3>
       <ul><li>SQL</li><li>Python</li><li>VBA and macros</li><li>Operational analysis</li><li>Root cause analysis</li><li>AI and LLM workflows</li></ul>
     </div>
-    <div class="reveal" style="--i:2; --c: var(--c-mint)">
+    <div style="--i:2; --c: var(--c-mint)">
       <h3>Project &amp; Process</h3>
       <ul><li>Requirements gathering</li><li>Process documentation</li><li>Process improvement</li><li>Stakeholder communication</li><li>Staff training</li></ul>
     </div>
-    <div class="reveal" style="--i:3; --c: var(--c-coral)">
+    <div style="--i:3; --c: var(--c-coral)">
       <h3>Tools &amp; Platforms</h3>
       <ul><li>JIRA</li><li>Lucidchart</li><li>SAP ERP (coursework)</li></ul>
     </div>
@@ -647,14 +673,14 @@ body.menu-open .hamburger .icon-x { display: block; }
 
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="container about">
-    <div class="about__text">
-      <h2 id="about-title" class="reveal">Data-driven. Business-minded.</h2>
-      <p class="reveal">I’m a business and data analyst based in Colorado, originally from India. Before graduate school I <strong>co-owned and ran a Vodafone Idea telecom franchise</strong>, and at Colorado State I supervised student staff in a high-volume dining hall; both taught me to turn operational data into decisions that stick. My path runs through a B.E. in Computer Science &amp; Engineering, a Master of Computer Information Systems and a Graduate Certificate in IT Project Management from Colorado State University, and hands-on operational analytics, so I’m equally comfortable writing SQL and sitting across from the stakeholders who have to act on it.</p>
-      <p class="reveal">I specialize in <strong>Power BI and Advanced Excel</strong>, backed by working SQL, Python, and Tableau, using them to uncover insights, root-cause stubborn problems, and drive process improvements you can measure. From commission reconciliation at a telecom franchise to staffing and stocking reports at a university dining hall, I’ve built the reports, traced problems to their source, and documented the fixes.</p>
-      <p class="reveal">What I care about most is the bridge between <strong>raw data and business strategy</strong>: making the numbers legible, the trade-offs explicit, and the next step obvious, whether that’s building dashboards, automating recurring reports, or documenting the process so it sticks.</p>
+    <div class="about__text reveal">
+      <h2 id="about-title" >Data-driven. Business-minded.</h2>
+      <p>I’m a business and data analyst based in Colorado, originally from India. Before graduate school I <strong>co-owned and ran a Vodafone Idea telecom franchise</strong>, and at Colorado State I supervised student staff in a high-volume dining hall; both taught me to turn operational data into decisions that stick. My path runs through a B.E. in Computer Science &amp; Engineering, a Master of Computer Information Systems and a Graduate Certificate in IT Project Management from Colorado State University, and hands-on operational analytics, so I’m equally comfortable writing SQL and sitting across from the stakeholders who have to act on it.</p>
+      <p>I specialize in <strong>Power BI and Advanced Excel</strong>, backed by working SQL, Python, and Tableau, using them to uncover insights, root-cause stubborn problems, and drive process improvements you can measure. From commission reconciliation at a telecom franchise to staffing and stocking reports at a university dining hall, I’ve built the reports, traced problems to their source, and documented the fixes.</p>
+      <p>What I care about most is the bridge between <strong>raw data and business strategy</strong>: making the numbers legible, the trade-offs explicit, and the next step obvious, whether that’s building dashboards, automating recurring reports, or documenting the process so it sticks.</p>
     </div>
     <div>
-      <figure class="route reveal" id="route">
+      <figure class="route" id="route">
         <svg viewBox="0 0 420 200" role="img" aria-label="Diagram: from Bhimavaram, India to Colorado, USA">
           <defs><linearGradient id="routeInk" x1="0" y1="0" x2="1" y2="0"><stop class="stop-a" offset="0"/><stop class="stop-b" offset="0.5"/><stop class="stop-c" offset="1"/></linearGradient></defs>
           <path class="arc" d="M60 150 C 140 20, 290 20, 360 120"/>
@@ -667,7 +693,7 @@ body.menu-open .hamburger .icon-x { display: block; }
           <text class="place-sub" x="300" y="170">home base</text>
         </svg>
       </figure>
-      <dl class="facts reveal" style="--i:1">
+      <dl class="facts" style="--i:1">
         <dt>Home base</dt>
         <dd>Colorado, USA (open to remote)</dd>
         <dt>Education</dt>
@@ -689,18 +715,18 @@ body.menu-open .hamburger .icon-x { display: block; }
 
 <section id="projects" class="section" aria-labelledby="work-title">
   <div class="container">
-    <div class="section-head">
-      <h2 id="work-title" class="reveal">Selected work</h2>
-      <p class="lead reveal" style="--i:1">Analytics and business work first: customer churn, a KPI dashboard, an operations platform in development, and SAP ERP coursework. Below that, seven projects I built with AI assistance.</p>
+    <div class="section-head reveal">
+      <h2 id="work-title" >Selected work</h2>
+      <p class="lead" style="--i:1">Analytics and business work first: customer churn, a KPI dashboard, an operations platform in development, and SAP ERP coursework. Below that, seven projects I built with AI assistance.</p>
     </div>
-    <div class="filters reveal" role="group" aria-label="Show projects">
+    <div class="filters" role="group" aria-label="Show projects">
       <button type="button" class="filter" data-show="all" aria-pressed="true">All eleven</button>
       <button type="button" class="filter" data-show="analytics" aria-pressed="false">Analytics and business</button>
       <button type="button" class="filter" data-show="apps" aria-pressed="false">Apps I built with AI assistance</button>
     </div>
     <p class="work__note" id="appsNote" hidden>Side projects in Swift, SwiftUI and Python, each built with AI assistance (Claude).</p>
     <ul class="cards" id="cards" data-filter="all">
-      <li class="card reveal" data-kind="analytics">
+      <li class="card" data-kind="analytics">
         <div class="card__top">
           <div><h3>Telco Customer Churn Analysis</h3><p class="card__kind">Python and SQL Analysis</p></div>
           <div class="card__fig"><span class="fig" data-count="7043">7,043</span><small>customer records</small></div>
@@ -709,7 +735,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">End-to-end analysis in Python and SQL covering data cleaning and churn drivers.</p>
         <div class="card__foot"><span class="card__tags">Python, SQL, data cleaning, churn analysis</span><span class="card__status">Case study on request</span></div>
       </li>
-      <li class="card reveal" data-kind="analytics" style="--i:1">
+      <li class="card" data-kind="analytics" style="--i:1">
         <div class="card__top">
           <div><h3>Dining Operations Analytics Dashboard</h3><p class="card__kind">Excel KPI Dashboard</p></div>
           <div class="card__fig"><span class="fig" data-count="4500" data-suffix="+">4,500+</span><small>live formulas</small></div>
@@ -718,7 +744,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">Excel dashboard built on 4,500+ live SUMIFS and AVERAGEIFS formulas over 4,494 synthetic station-shift records, with station, meal, and monthly breakdowns and trend charts.</p>
         <div class="card__foot"><span class="card__tags">Excel, SUMIFS, KPI reporting, dashboards</span><span class="card__status">Case study on request</span></div>
       </li>
-      <li class="card reveal" data-kind="analytics">
+      <li class="card" data-kind="analytics">
         <div class="card__top">
           <div><h3>OpsIQ</h3><p class="card__kind">Operational Intelligence Platform</p></div>
           <div class="card__fig"><span class="card__badge">In development</span></div>
@@ -727,7 +753,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">Operations platform in development for multi-store owners, designed to reconcile POS sales against end-of-day cash, flag unbilled sales and cash discrepancies, and send the owner a nightly KPI summary.</p>
         <div class="card__foot"><span class="card__tags">Python, SQL, KPI reporting, process analytics</span><span class="card__status">Case study on request</span></div>
       </li>
-      <li class="card reveal" data-kind="analytics" style="--i:1">
+      <li class="card" data-kind="analytics" style="--i:1">
         <div class="card__top">
           <div><h3>ERPsim Manufacturing Simulation</h3><p class="card__kind">SAP ERP: graduate coursework (CIS 601)</p></div>
           <div class="card__fig"><span class="fig">8 to 4</span><small>hours of setup time</small></div>
@@ -736,7 +762,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">HEC Montréal’s ERPsim manufacturing games, Spring 2025. Our team planned production and purchasing with MRP, set prices with SAP product cost planning, moved from push to pull distribution across three regions, and cut setup time from 8 to 4 hours.</p>
         <div class="card__foot"><span class="card__tags">SAP ERP, MRP, production planning, pricing</span><span class="card__status">Graduate coursework</span></div>
       </li>
-      <li class="card card--wide reveal" data-kind="apps">
+      <li class="card card--wide" data-kind="apps">
         <div>
           <h3>jobsearch-hq</h3><p class="card__kind">Job-Search Workspace for Claude Code</p>
           <div class="card__fig"><span class="fig" data-count="17000" data-prefix="~">~17,000</span><small>company job boards</small></div>
@@ -747,7 +773,7 @@ body.menu-open .hamburger .icon-x { display: block; }
           <div class="card__foot"><span class="card__tags">Python, Claude Code, automation</span><a href="https://github.com/saipraneeth2/jobsearch-hq" target="_blank" rel="noopener">View on GitHub</a></div>
         </div>
       </li>
-      <li class="card reveal" data-kind="apps" style="--i:1">
+      <li class="card" data-kind="apps" style="--i:1">
         <div class="card__top">
           <div><h3>Template Downloader</h3><p class="card__kind">iPhone Video Saver</p></div>
           <div class="card__fig"><span class="fig" data-count="85">85</span><small>automated tests</small></div>
@@ -756,7 +782,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">iPhone and iPad app in Swift and SwiftUI. yt-dlp runs inside the app on embedded Python to find the files, and the app’s own download engine handles pause, resume, retry and cancel. Public videos only: it never logs in and refuses DRM-protected streams. A personal build, not on the App Store, with zero build warnings. Built with AI assistance (Claude).</p>
         <div class="card__foot"><span class="card__tags">Swift, SwiftUI, AVFoundation, embedded Python</span><span class="card__status">Private repo, code on request</span></div>
       </li>
-      <li class="card reveal" data-kind="apps">
+      <li class="card" data-kind="apps">
         <div class="card__top">
           <div><h3>E3 Pro AI Studio</h3><p class="card__kind">macOS Bluetooth Diagnostics App</p></div>
           <div class="card__fig"><span class="fig" data-count="53">53</span><small>automated tests</small></div>
@@ -765,7 +791,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">Native macOS app that scans and connects without pairing, inventories the scooter’s Bluetooth services, classifies connection failures, checks firmware and speed settings against cited sources, and exports redacted reports with an audit log. 53 automated tests pass. Built with AI assistance (Claude).</p>
         <div class="card__foot"><span class="card__tags">Swift, SwiftUI, CoreBluetooth, automated testing</span><a href="https://github.com/saipraneeth2/E3ProAIStudio" target="_blank" rel="noopener">View on GitHub</a></div>
       </li>
-      <li class="card reveal" data-kind="apps" style="--i:1">
+      <li class="card" data-kind="apps" style="--i:1">
         <div class="card__top">
           <div><h3>MacNearUnlock</h3><p class="card__kind">Face ID Approvals for a Locked Mac</p></div>
           <div class="card__fig"><span class="fig" data-count="82">82</span><small>automated tests</small></div>
@@ -774,7 +800,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">macOS menu bar app and iPhone companion in Swift and SwiftUI. Each approval is a Secure Enclave signature, made only after a fresh Face ID match and sent over an encrypted channel set up by QR-code pairing. Authentication-only by default: Apple’s public APIs don’t let a third-party app get past the login screen, so it verifies the approval and stops. 82 automated tests; 10 of 18 hardware checks passed, none failed. Built with AI assistance (Claude).</p>
         <div class="card__foot"><span class="card__tags">Swift, SwiftUI, CryptoKit, Secure Enclave</span><a href="https://github.com/saipraneeth2/MacNearUnlock" target="_blank" rel="noopener">View on GitHub</a></div>
       </li>
-      <li class="card reveal" data-kind="apps">
+      <li class="card" data-kind="apps">
         <div class="card__top">
           <div><h3>ScooterRide</h3><p class="card__kind">Apple Watch and iPhone Ride Tracker</p></div>
           <div class="card__fig"><span class="fig" data-count="74">74</span><small>automated tests</small></div>
@@ -783,7 +809,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">watchOS and iOS app in Swift and SwiftUI: GPS ride recording with filtered speed and distance, Apple Watch to iPhone sync that works with the iPhone locked, and ride history with route maps. Optional ride detection and read-only Bluetooth discovery are built but not yet tested on devices. 74 automated tests on synthetic GPS data. Built with AI assistance (Claude).</p>
         <div class="card__foot"><span class="card__tags">Swift, SwiftUI, watchOS, Core Location</span><a href="https://github.com/saipraneeth2/ScooterRide" target="_blank" rel="noopener">View on GitHub</a></div>
       </li>
-      <li class="card reveal" data-kind="apps" style="--i:1">
+      <li class="card" data-kind="apps" style="--i:1">
         <div class="card__top">
           <div><h3>RideAware</h3><p class="card__kind">iPhone Cycling Awareness Prototype</p></div>
           <div class="card__fig"><span class="fig" data-count="88">88</span><small>automated tests</small></div>
@@ -792,7 +818,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <p class="card__desc">iPhone app in Swift and SwiftUI that asks whether a phone and AirPods could warn a cyclist about approaching vehicles without radar. One coordinator owns the audio session, handles route changes, headphone disconnects and interruptions, and de-duplicates and rate-limits spoken alerts. Vehicle detection is not built yet (no validated model), so alerts come only from labelled simulators, and group rides work on one iPhone only. 88 automated tests; not yet tested on a real iPhone or bike. Built with AI assistance (Claude).</p>
         <div class="card__foot"><span class="card__tags">Swift, SwiftUI, AVFoundation, iOS</span><a href="https://github.com/saipraneeth2/rideaware" target="_blank" rel="noopener">View on GitHub</a></div>
       </li>
-      <li class="card reveal" data-kind="apps">
+      <li class="card" data-kind="apps">
         <div class="card__top">
           <div><h3>SheSafe</h3><p class="card__kind">Apple Watch Safety App</p></div>
           <div class="card__fig"><span class="fig" data-count="3">3</span><small>Digital Crown flicks</small></div>
@@ -806,19 +832,19 @@ body.menu-open .hamburger .icon-x { display: block; }
 </section>
 
 <section id="contact" class="section" aria-labelledby="contact-title">
-  <div class="container contact">
+  <div class="container contact reveal">
     <div>
-      <h2 id="contact-title" class="reveal">Let’s talk data</h2>
-      <p class="lead reveal" style="--i:1">Whether it’s a role, a project, or a question about my work, my inbox is open.</p>
-      <ul class="reach reveal" style="--i:2">
+      <h2 id="contact-title" >Let’s talk data</h2>
+      <p class="lead" style="--i:1">Whether it’s a role, a project, or a question about my work, my inbox is open.</p>
+      <ul class="reach" style="--i:2">
         <li><a href="mailto:medisettisaipraneeth@gmail.com"><span class="k">Email</span><span class="v">medisettisaipraneeth@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="tel:+19702979257"><span class="k">Phone</span><span class="v">(970) 297-9257</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="https://www.linkedin.com/in/sai-praneeth-medisetti-8b5820258" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">linkedin.com/in/sai-praneeth-medisetti-8b5820258</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="https://github.com/saipraneeth2" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">github.com/saipraneeth2</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
-      <p class="avail reveal" style="--i:3">Open to full-time <strong>Business Analyst</strong>, <strong>Data Analyst</strong>, and <strong>BI Analyst</strong> roles. Available immediately.</p>
+      <p class="avail" style="--i:3">Open to full-time <strong>Business Analyst</strong>, <strong>Data Analyst</strong>, and <strong>BI Analyst</strong> roles. Available immediately.</p>
     </div>
-    <form class="contact-form reveal" id="contactForm" style="--i:1" novalidate>
+    <form class="contact-form" id="contactForm" style="--i:1" novalidate>
       <div class="form-field">
         <label for="cf-name">Name</label>
         <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Your name" required>
@@ -843,9 +869,9 @@ body.menu-open .hamburger .icon-x { display: block; }
 
 <footer class="site-footer">
   <div class="container">
-    <div class="foot__close">
-      <h2 class="reveal">Hiring a Business or Data Analyst? I’m available now.</h2>
-      <div class="foot__actions reveal" style="--i:1">
+    <div class="foot__close reveal">
+      <h2>Hiring a Business or Data Analyst? I’m available now.</h2>
+      <div class="foot__actions" style="--i:1">
         <a href="mailto:medisettisaipraneeth@gmail.com" class="btn">Email me</a>
         <a href="Sai_Praneeth_Medisetti_Resume.pdf" class="btn" download>Download resume</a>
       </div>
@@ -867,20 +893,57 @@ body.menu-open .hamburger .icon-x { display: block; }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
-  /* Mode toggle: dark by default, light on request, saved under the same key as before */
+  /* Mode toggle: light by default, dark on request, saved under the same key as before */
   var toggle = document.getElementById('themeToggle');
-  function mode() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function mode() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   function labelToggle() {
     var light = mode() === 'light';
     toggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
   }
   toggle.addEventListener('click', function () {
-    var next = mode() === 'light' ? 'dark' : 'light';
+    var next = mode() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('spm-theme', next); } catch (e) {}
     labelToggle();
   });
   labelToggle();
+
+
+  /* Hero: the arrow and the dots flip through the figures from the work */
+  var heroFigs = [
+    { n: '$2,000+', c: 'var(--c-coral)', say: 'The reconciliation variance I traced to double-counted imports, then stopped with a duplicate-transaction-ID check.', where: 'Vodafone Idea franchise, Bhimavaram, India' },
+    { n: '7,043', c: 'var(--c-sky)', say: 'Customer records I cleaned and analyzed for churn drivers by contract, tenure and payment method.', where: 'Telco Customer Churn Analysis, Python and SQL' },
+    { n: '15', c: 'var(--c-mint)', say: 'Staff I trained on the SOPs and process flows I wrote, so the work ran the same way whoever ran it.', where: 'Vodafone Idea franchise' },
+    { n: '12 to 15', c: 'var(--c-gold)', say: 'Student staff I supervised per shift at one of CSU’s high-volume dining halls.', where: 'Ram’s Horn Dining Center, Fort Collins' },
+    { n: '~17,000', c: 'var(--c-mint)', say: 'Company job boards one command sweeps for my daily job search, built with AI assistance.', where: 'jobsearch-hq, Python and Claude Code' }
+  ];
+  var heroNum = document.getElementById('heroNum'), heroSay = document.getElementById('heroSay');
+  var heroRing = document.getElementById('heroRing'), heroFound = document.getElementById('heroFound');
+  var heroDots = Array.prototype.slice.call(document.querySelectorAll('.hero__dot'));
+  var heroAt = 0, heroTimer = null;
+  function showFig(k) {
+    k = (k + heroFigs.length) % heroFigs.length;
+    if (k === heroAt) return;
+    heroAt = k;
+    var f = heroFigs[k];
+    heroDots.forEach(function (d, j) { if (j === k) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    heroNum.classList.remove('enter');
+    heroNum.classList.add('out'); heroSay.classList.add('out');
+    clearTimeout(heroTimer);
+    heroTimer = setTimeout(function () {
+      heroNum.textContent = f.n;
+      heroNum.style.setProperty('--c', f.c);
+      heroNum.toggleAttribute('data-long', f.n.length > 7);
+      heroSay.innerHTML = f.say + '<small>' + f.where + '</small>';
+      var circled = k === 0;
+      heroRing.style.display = circled ? '' : 'none';
+      heroFound.style.display = circled ? '' : 'none';
+      if (circled) { heroRing.classList.remove('draw', 'redraw'); void heroRing.getBoundingClientRect(); heroRing.classList.add('redraw'); heroFound.classList.add('again'); }
+      heroNum.classList.remove('out'); heroSay.classList.remove('out');
+    }, reduce ? 0 : 200);
+  }
+  document.getElementById('heroNext').addEventListener('click', function () { showFig(heroAt + 1); });
+  heroDots.forEach(function (d, j) { d.addEventListener('click', function () { showFig(j); }); });
 
   /* Menu under 60rem */
   var menuToggle = document.getElementById('menuToggle');
@@ -914,7 +977,7 @@ body.menu-open .hamburger .icon-x { display: block; }
   }
 
   /* One observer: reveals, pen strokes, counts, timeline nodes */
-  var revealEls = document.querySelectorAll('.reveal, .route');
+  var revealEls = document.querySelectorAll('.reveal, .route, #recon, .card');
   if (hasIO && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
