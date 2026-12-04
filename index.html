@@ -38,7 +38,7 @@
 /* Hallmark · dropped avSky · the sky gradient behind the drawn avatar (80) */
 /* Hallmark · dropped n · a gradient id inside the drawn mountain scene (80) */
 /* Hallmark · dropped [data-plx], [data-watch], .hero-content, .hero-mountains plus the avatar and wave SVG ids (avSky, coClip, inClip, n) · the drawn avatar and mountain scene are illustrations (80) */
-/* Hallmark · dropped the "9 projects" stat and the three-step strip · the page lists ten projects (46a) and the steps restated the experience line (69) */
+/* Hallmark · dropped the "9 projects" stat and the three-step strip · the page lists eleven projects (46a) and the steps restated the experience line (69) */
 /* Hallmark · reworded "don’t let a third-party app unlock the login screen" to "don’t let a third-party app get past the login screen" · 19 names unlock */
 :root {
   color-scheme: dark;
@@ -676,6 +676,7 @@ body.menu-open .hamburger .icon-x { display: block; }
           <span>Graduate Certificate in IT Project Management, Colorado State University (May 2026)</span>
           <span>B.E. Computer Science &amp; Engineering, R.M.K. College of Engineering &amp; Technology, India (Apr 2024)</span>
           <span>Google Project Management: Foundations (Coursera)</span>
+          <span>iOS &amp; Swift: The Complete iOS App Development Bootcamp (Udemy, Jan 2023)</span>
         </dd>
         <dt>Work authorization</dt>
         <dd>Authorized to work in the U.S.</dd>
@@ -690,10 +691,10 @@ body.menu-open .hamburger .icon-x { display: block; }
   <div class="container">
     <div class="section-head">
       <h2 id="work-title" class="reveal">Selected work</h2>
-      <p class="lead reveal" style="--i:1">Analytics and business work first: customer churn, a KPI dashboard, an operations platform in development, and SAP ERP coursework. Below that, six projects I built with AI assistance.</p>
+      <p class="lead reveal" style="--i:1">Analytics and business work first: customer churn, a KPI dashboard, an operations platform in development, and SAP ERP coursework. Below that, seven projects I built with AI assistance.</p>
     </div>
     <div class="filters reveal" role="group" aria-label="Show projects">
-      <button type="button" class="filter" data-show="all" aria-pressed="true">All ten</button>
+      <button type="button" class="filter" data-show="all" aria-pressed="true">All eleven</button>
       <button type="button" class="filter" data-show="analytics" aria-pressed="false">Analytics and business</button>
       <button type="button" class="filter" data-show="apps" aria-pressed="false">Apps I built with AI assistance</button>
     </div>
@@ -745,6 +746,15 @@ body.menu-open .hamburger .icon-x { display: block; }
           <p class="card__desc">Python tools (standard library only) and a Claude Code playbook. It reads each posting in full, flags years, start dates and pay, dedupes against my applications by requisition ID, and checks every resume and form answer against my writing rules before I send it. Nothing is sent or submitted without my explicit yes. In daily use since Nov 2026. Built with AI assistance (Claude).</p>
           <div class="card__foot"><span class="card__tags">Python, Claude Code, automation</span><a href="https://github.com/saipraneeth2/jobsearch-hq" target="_blank" rel="noopener">View on GitHub</a></div>
         </div>
+      </li>
+      <li class="card reveal" data-kind="apps" style="--i:1">
+        <div class="card__top">
+          <div><h3>Template Downloader</h3><p class="card__kind">iPhone Video Saver</p></div>
+          <div class="card__fig"><span class="fig" data-count="85">85</span><small>automated tests</small></div>
+        </div>
+        <p class="card__outcome">Saves public videos from social media links at the best quality the site offers</p>
+        <p class="card__desc">iPhone and iPad app in Swift and SwiftUI. yt-dlp runs inside the app on embedded Python to find the files, and the app’s own download engine handles pause, resume, retry and cancel. Public videos only: it never logs in and refuses DRM-protected streams. A personal build, not on the App Store, with zero build warnings. Built with AI assistance (Claude).</p>
+        <div class="card__foot"><span class="card__tags">Swift, SwiftUI, AVFoundation, embedded Python</span><span class="card__status">Private repo, code on request</span></div>
       </li>
       <li class="card reveal" data-kind="apps">
         <div class="card__top">
