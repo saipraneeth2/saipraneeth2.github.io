@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&display=swap" rel="stylesheet">
 <script>
 /* Restore the saved mode before first paint, and mark that scripts run (guarded, safe everywhere) */
-(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('spm-theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}}catch(e){}})();
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('spm-theme');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t);}}catch(e){}setTimeout(function(){d.classList.add('no-split');},2500);})();
 </script>
 <style>
 /* Hallmark · theme: custom · idea: "an analyst's page that checks its own numbers: figures tie out, the $2,000+ variance is caught live, red-pen audit marks on the real facts" · vibe: "night ledger, marigold figures, red-pen audit marks" · redesign: full · job: hire
@@ -30,6 +30,7 @@
  * hero: one figure set huge as the picture, $2,000+ circled in red pen, the arrow flips through four more real figures · nav: fixed bar with a scroll line, five links, the mode toggle and the resume · footer: a closing statement over the wordmark · imagery: none, figures and type carry the page
  * axes: light/display-heavy/chromatic-marigold · posture: full palette: gold for the action and the closing field, coral for the red pen and the Vodafone story, mint for the apps and growth, sky for the figures that measure · contrast: pass · fold: pass · modes: dark+light · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, the user asked for more motion; every moving thing shows a real fact (counts, the duplicate check, the timeline), and all of it rests under reduced motion */
+/* Hallmark · motion layer, Dec 4 (the user named GSAP, Lenis, Vanta and React Bits): Lenis smooth scroll on GSAP's ticker; SplitText lifts the name and each section heading out of a mask; on wide, tall screens the $2,000+ section holds (position: sticky) while ScrollTrigger walks the three steps through the check; Vanta FOG drifts behind the hero on screens 48rem and wider, a still wash of the same colours elsewhere; project cards carry a SpotlightCard light in their own colour. All of it rests under reduced motion except the pointer light */
 /* Hallmark · dismissed 23 · the accent fills are a 16px timeline node and a 3px bar on a hovered card, both far under 5% of a screen */
 /* Hallmark · dropped avClip · the drawn avatar is an illustration (80) */
 /* Hallmark · dropped waveHand · the waving hand was part of the drawn avatar (80) */
@@ -179,6 +180,27 @@ body.menu-open .hamburger .icon-x { display: block; }
 .js .hero__who { animation: heroIn 600ms var(--ease-out) 40ms both; }
 .js .hero__foot { animation: heroIn 600ms var(--ease-out) 420ms both; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(10px); } }
+@keyframes heroFade { from { opacity: 0; } }
+
+/* Hero fog: Vanta FOG (three.js) drifts behind the figure on larger screens; the same colours as a still wash everywhere else */
+.hero { position: relative; isolation: isolate; }
+.hero__fog { position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none; overflow: hidden; background: radial-gradient(55% 50% at 80% 34%, color-mix(in oklab, var(--c-gold) 15%, transparent), transparent 72%), radial-gradient(48% 46% at 14% 62%, color-mix(in oklab, var(--c-sky) 12%, transparent), transparent 72%), radial-gradient(40% 40% at 58% 88%, color-mix(in oklab, var(--c-coral) 10%, transparent), transparent 72%); -webkit-mask-image: linear-gradient(180deg, var(--color-ink) 62%, transparent); mask-image: linear-gradient(180deg, var(--color-ink) 62%, transparent); }
+.hero__fog canvas { opacity: 0; transition: opacity 1400ms var(--ease-out); }
+.hero__fog.on canvas { opacity: 1; }
+
+/* Split headings (GSAP SplitText, after React Bits' SplitText): lines and letters rise out of a mask */
+.js:not(.no-split) .hero h1 { visibility: hidden; }
+.js .has-split.hero__who { animation-name: heroFade; }
+.js .reveal.has-split { transform: none; }
+.split-line { padding-bottom: 0.06em; }
+
+/* Lenis smooth scroll: the library's recommended stylesheet (lenis 1.3.30), plus native smooth scroll off while it runs */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch], .lenis [data-lenis-prevent-vertical], .lenis [data-lenis-prevent-horizontal] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+.lenis.lenis-autoToggle { transition-property: overflow; transition-duration: 1ms; transition-behavior: allow-discrete; }
 
 /* Pen strokes draw themselves */
 .pen path, .pen ellipse, .pen polyline { fill: none; stroke: var(--color-pen); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -233,6 +255,15 @@ body.menu-open .hamburger .icon-x { display: block; }
 .caught__steps li::before { content: counter(step); font: 600 var(--text-2xl)/1 var(--font-display); color: var(--c, var(--c-coral)); }
 .caught__steps li:nth-child(2) { --c: var(--c-gold); }
 .caught__steps li:nth-child(3) { --c: var(--c-mint); }
+/* On wide screens the section holds still (position: sticky, as Lenis advises) while scrolling walks the three steps through the check (GSAP ScrollTrigger) */
+.caught-scroll .caught-track { height: 260vh; }
+.caught-scroll .caught { position: sticky; top: var(--nav-height); min-height: calc(100vh - var(--nav-height)); padding-block: var(--space-lg); }
+.caught-scroll .caught__steps li { opacity: 0.38; transition: opacity 300ms var(--ease-out); }
+.caught-scroll .caught__steps li.is-on { opacity: 1; }
+.caught-scroll .recon__replay { visibility: hidden; }
+.caught__meter { display: none; }
+.caught-scroll .caught__meter { display: block; height: 3px; margin-top: var(--space-xl); max-width: 20rem; background: var(--color-rule); border-radius: 2px; overflow: hidden; }
+.caught__meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--c-coral), var(--c-gold), var(--c-mint)); transform-origin: left; transform: scaleX(0); }
 
 /* Section rhythm */
 .section { padding-block: var(--space-4xl) 0; }
@@ -341,6 +372,12 @@ body.menu-open .hamburger .icon-x { display: block; }
 .card--wide .card__fig .fig { font-size: clamp(3.5rem, 6vw, 6.5rem); }
 .cards[data-filter="analytics"] .card:not([data-kind="analytics"]), .cards[data-filter="apps"] .card:not([data-kind="apps"]) { display: none; }
 .cards.swap .card { animation: pop 260ms var(--ease-out) both; animation-delay: calc(min(var(--n, 0), 6) * 40ms); }
+/* Spotlight (after React Bits' SpotlightCard): a soft light in the card's colour follows the pointer, and the edge near it lights up */
+.card { --spot: var(--color-accent); isolation: isolate; }
+.card[data-kind="apps"] { --spot: var(--c-mint); } .card--wide { --spot: var(--c-sky); }
+.card__spot { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease-out); background: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--spot) 20%, transparent), transparent 72%); }
+.card__spot::after { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--spot) 90%, transparent), transparent 72%); -webkit-mask: linear-gradient(var(--color-ink) 0 0) content-box, linear-gradient(var(--color-ink) 0 0); -webkit-mask-composite: xor; mask: linear-gradient(var(--color-ink) 0 0) content-box exclude, linear-gradient(var(--color-ink) 0 0); }
+.card__spot.on { opacity: 1; }
 @keyframes pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* Contact */
@@ -396,6 +433,7 @@ body.menu-open .hamburger .icon-x { display: block; }
   .marquee-toggle:hover { color: var(--color-ink); border-color: var(--color-accent); }
   .filter:hover { color: var(--color-ink); border-color: var(--color-accent); }
   .card:hover { background: color-mix(in oklab, var(--c) 7%, var(--color-paper-2)); border-color: color-mix(in oklab, var(--c) 45%, var(--color-rule)); }
+  .card.has-spot:hover { background: var(--color-paper-2); }
   .card:hover::before { transform: scaleX(1); }
   .reach a:hover .v { color: var(--c, var(--color-accent-text)); }
   .reach a:hover svg { transform: none; opacity: 1; }
@@ -450,6 +488,8 @@ body.menu-open .hamburger .icon-x { display: block; }
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee-toggle { display: none; }
   .cards.swap .card { animation: none; }
+  .js .hero h1 { visibility: visible; }
+  .hero__fog canvas { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 </style>
@@ -493,6 +533,7 @@ body.menu-open .hamburger .icon-x { display: block; }
 <main id="main">
 
 <section id="hero" class="hero container" aria-labelledby="hero-title">
+  <div class="hero__fog" id="heroFog" aria-hidden="true"></div>
   <div class="hero__who">
     <h1 id="hero-title">Sai Praneeth Medisetti</h1>
     <p>Business and data analyst. I turn messy data into clear decisions.</p>
@@ -521,6 +562,7 @@ body.menu-open .hamburger .icon-x { display: block; }
 </section>
 
 <section id="caught" class="section" aria-labelledby="caught-title">
+  <div class="caught-track">
   <div class="container caught reveal">
     <div>
       <h2 id="caught-title">How I caught the $2,000+</h2>
@@ -529,6 +571,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         <li>I drilled into the raw transaction records and found overlapping source-file imports double-counting transactions.</li>
         <li>I corrected the import logic and defined a duplicate-transaction-ID validation rule so the break could not recur.</li>
       </ol>
+      <div class="caught__meter" aria-hidden="true"><span id="caughtMeter"></span></div>
     </div>
     <figure class="recon done" id="recon" aria-labelledby="recon-cap">
       <div class="recon__head">
@@ -553,6 +596,7 @@ body.menu-open .hamburger .icon-x { display: block; }
       <p class="recon__tie"><svg class="pen" viewBox="0 0 28 22" aria-hidden="true"><polyline pathLength="1" points="3,12 11,19 25,3"/></svg>Ties out</p>
       <figcaption id="recon-cap">Sample rows showing the check. The real one ran on the franchise’s raw transaction records.</figcaption>
     </figure>
+  </div>
   </div>
 </section>
 
@@ -905,6 +949,7 @@ body.menu-open .hamburger .icon-x { display: block; }
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('spm-theme', next); } catch (e) {}
     labelToggle();
+    if (window.__fogMode) window.__fogMode(next);
   });
   labelToggle();
 
@@ -984,6 +1029,7 @@ body.menu-open .hamburger .icon-x { display: block; }
         if (!entry.isIntersecting) return;
         var el = entry.target;
         el.classList.add('in');
+        el.dispatchEvent(new Event('revealin'));
         el.querySelectorAll('[data-count]').forEach(countUp);
         if (el.id === 'recon') runRecon();
         io.unobserve(el);
@@ -1001,7 +1047,7 @@ body.menu-open .hamburger .icon-x { display: block; }
   var timers = [];
   function money(n) { return '$' + n.toFixed(2); }
   function runRecon() {
-    if (reduce) return;
+    if (reduce || window.__reconScroll) return;
     timers.forEach(clearTimeout); timers = [];
     recon.classList.remove('done', 's1', 's2', 's3', 's4');
     var from = parseFloat(totalEl.dataset.from), to = parseFloat(totalEl.dataset.to);
@@ -1037,7 +1083,7 @@ body.menu-open .hamburger .icon-x { display: block; }
     var y = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
     siteNav.classList.toggle('scrolled', y > 8);
     bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
-    if (!reduce) {
+    if (!reduce && !window.__xpScrub) {
       var r = xpList.getBoundingClientRect(), mid = window.innerHeight * 0.6;
       var p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
       xpList.style.setProperty('--p', p.toFixed(3));
@@ -1125,6 +1171,162 @@ body.menu-open .hamburger .icon-x { display: block; }
     window.location.href = 'mailto:medisettisaipraneeth@gmail.com?subject=' + subject + '&body=' + bodyText;
     formStatus.hidden = false;
   });
+})();
+</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+/* Motion layer: GSAP 3.15 (ScrollTrigger, SplitText), Lenis 1.3 smooth scroll, Vanta FOG on three.js r134, and ports of two
+ * React Bits components (SplitText, SpotlightCard; MIT + Commons Clause, copyright 2026 David Haz; notices in vendor/LICENSES.txt).
+ * The page above works without any of it. Under reduced motion only the pointer spotlight stays. */
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var G = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText, Lenis = window.Lenis;
+
+  /* Spotlight cards: the light follows the pointer 1:1; one span per card, its two custom properties are the only writes */
+  if (finePointer) {
+    Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
+      var spot = document.createElement('span');
+      spot.className = 'card__spot';
+      spot.setAttribute('aria-hidden', 'true');
+      card.insertBefore(spot, card.firstChild);
+      card.classList.add('has-spot');
+      function place(e) {
+        var r = card.getBoundingClientRect();
+        spot.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+        spot.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+      }
+      card.addEventListener('pointerenter', function (e) { place(e); spot.classList.add('on'); });
+      card.addEventListener('pointermove', place);
+      card.addEventListener('pointerleave', function () { spot.classList.remove('on'); });
+    });
+  }
+
+  if (reduce || !G || !ST || !Split) { root.classList.add('no-split'); return; }
+  G.registerPlugin(ST, Split);
+  var ease = 'power4.out'; /* the same curve as --ease-out, cubic-bezier(0.23, 1, 0.32, 1) */
+
+  /* Lenis drives the scroll from GSAP's ticker, so ScrollTrigger reads the same frame */
+  if (Lenis) {
+    var lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.11 });
+    lenis.on('scroll', ST.update);
+    G.ticker.add(function (time) { lenis.raf(time * 1000); });
+    G.ticker.lagSmoothing(0);
+  }
+
+  /* Hero: the name rises letter by letter out of a mask, then the existing figure and pen ring play */
+  var h1 = document.getElementById('hero-title');
+  h1.parentNode.classList.add('has-split');
+  Split.create(h1, {
+    type: 'words, chars', mask: 'chars',
+    onSplit: function (self) {
+      root.classList.add('no-split');
+      return G.from(self.chars, { yPercent: 110, duration: 0.9, ease: ease, stagger: 0.022, delay: 0.08 });
+    }
+  });
+
+  /* Section headings: lines rise out of a mask when their block scrolls in; the block itself only fades */
+  Array.prototype.forEach.call(document.querySelectorAll('main h2, .site-footer h2'), function (h) {
+    var box = h.closest('.reveal');
+    if (!box) return;
+    box.classList.add('has-split');
+    var played = false, tl = null;
+    Split.create(h, {
+      type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'split-line',
+      onSplit: function (self) {
+        if (played) return;
+        tl = G.timeline({ paused: true, onComplete: function () { played = true; } })
+          .from(self.lines, { yPercent: 105, duration: 0.95, ease: ease, stagger: 0.09 });
+        if (box.classList.contains('in')) tl.play();
+        return tl;
+      }
+    });
+    box.addEventListener('revealin', function () { if (tl) tl.play(); });
+  });
+
+  /* Experience: the timeline line fills with the scroll */
+  window.__xpScrub = true;
+  G.fromTo('.xp__fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#xpList', start: 'top 60%', end: 'bottom 60%', scrub: 0.3 } });
+
+  var mm = G.matchMedia();
+  function navH() { return parseFloat(getComputedStyle(root).getPropertyValue('--nav-height')) || 72; }
+
+  /* Wide screens: the hero figure drifts up a little slower than the page */
+  mm.add('(min-width: 60.0625rem)', function () {
+    G.to('.hero__stage', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+  });
+
+  /* Wide, tall screens: "How I caught the $2,000+" holds still while scrolling walks the check, step by step */
+  mm.add('(min-width: 60.0625rem) and (min-height: 43.75rem)', function () {
+    var sec = document.getElementById('caught');
+    var track = sec.querySelector('.caught-track');
+    var recon = document.getElementById('recon');
+    var total = document.getElementById('reconTotal');
+    var meter = document.getElementById('caughtMeter');
+    var steps = Array.prototype.slice.call(sec.querySelectorAll('.caught__steps li'));
+    var from = parseFloat(total.dataset.from), to = parseFloat(total.dataset.to);
+    var at = -1, shown = '';
+    function money(n) { return '$' + n.toFixed(2); }
+    function scanDepth() { recon.style.setProperty('--scan-to', recon.querySelector('tbody').offsetHeight + 'px'); }
+    function stage(p) {
+      recon.classList.toggle('s2', p >= 0.2);
+      recon.classList.toggle('s3', p >= 0.34);
+      recon.classList.toggle('s4', p >= 0.56);
+      var k = p < 0.2 ? 0 : p < 0.56 ? 1 : 2;
+      if (k !== at) { at = k; steps.forEach(function (li, j) { li.classList.toggle('is-on', j === k); }); }
+      var text = money(from + (to - from) * G.utils.clamp(0, 1, (p - 0.56) / 0.2));
+      if (text !== shown) { shown = text; total.textContent = text; }
+      meter.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+    }
+    window.__reconScroll = true;
+    sec.classList.add('caught-scroll');
+    recon.classList.remove('done', 's1', 's2', 's3', 's4');
+    scanDepth();
+    stage(0);
+    ST.create({ trigger: track, start: 'top 72%', end: 'max', toggleClass: { targets: recon, className: 's1' } });
+    ST.create({ trigger: track, start: function () { return 'top ' + navH(); }, end: 'bottom bottom', onUpdate: function (self) { stage(self.progress); }, onRefresh: function (self) { scanDepth(); stage(self.progress); } });
+    return function () {
+      window.__reconScroll = false;
+      sec.classList.remove('caught-scroll');
+      steps.forEach(function (li) { li.classList.remove('is-on'); });
+      recon.classList.remove('s1', 's2', 's3', 's4');
+      recon.classList.add('done');
+      total.textContent = money(to);
+      meter.style.transform = '';
+    };
+  });
+
+  /* Vanta FOG behind the hero: loaded after the page, on screens 48rem and wider, only where WebGL runs and data saving is off */
+  var fogEl = document.getElementById('heroFog');
+  var FOG = {
+    light: { baseColor: 0xf2f3f8, lowlightColor: 0xd4ecfd, midtoneColor: 0xffdbce, highlightColor: 0xfee9be },
+    dark: { baseColor: 0x0f1526, lowlightColor: 0x0d2a4d, midtoneColor: 0x2a1a3e, highlightColor: 0x3b2c12 }
+  };
+  function mode() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function webgl() { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
+  function load(src) { return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = fail; document.head.appendChild(s); }); }
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (fogEl && !saveData && window.matchMedia('(min-width: 48rem)').matches && webgl()) {
+    var startFog = function () {
+      load('vendor/three.r134.min.js').then(function () { return load('vendor/vanta.fog.min.js'); }).then(function () {
+        var fx = window.VANTA.FOG(Object.assign({
+          el: fogEl, THREE: window.THREE, mouseControls: false, touchControls: false, gyroControls: false,
+          minHeight: 200, minWidth: 200, scale: 2, scaleMobile: 4, speed: 0.55, zoom: 0.8, blurFactor: 0.62
+        }, FOG[mode()]));
+        window.__fogMode = function (m) { fx.setOptions(FOG[m]); };
+        requestAnimationFrame(function () { requestAnimationFrame(function () { fogEl.classList.add('on'); }); });
+      }).catch(function () {});
+    };
+    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 200); };
+    if (document.readyState === 'complete') idle(startFog); else window.addEventListener('load', function () { idle(startFog); });
+  }
+
+  /* Fonts change line breaks: measure again once they land */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
 })();
 </script>
 </body>
